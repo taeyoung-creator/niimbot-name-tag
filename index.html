@@ -329,6 +329,24 @@
             <input id="nameScale" type="range" min="50" max="100" step="5" value="90">
             <span class="range-val" id="nameScaleVal">90%</span>
           </div>
+
+          <div class="two-col" style="margin-top:6px">
+            <div>
+              <label class="field-label" for="textX">글씨 좌우 위치</label>
+              <div class="range-row">
+                <input id="textX" type="range" min="-40" max="40" step="2" value="0">
+                <span class="range-val" id="textXVal">0</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="textY">글씨 상하 위치</label>
+              <div class="range-row">
+                <input id="textY" type="range" min="-40" max="40" step="2" value="0">
+                <span class="range-val" id="textYVal">0</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn small" id="btnResetTextPos" style="margin-top:6px">↺ 글씨 위치 초기화</button>
         </div>
 
         <div class="card">
@@ -357,6 +375,24 @@
             <input id="iconScale" type="range" min="60" max="150" step="5" value="100">
             <span class="range-val" id="iconScaleVal">100%</span>
           </div>
+
+          <div class="two-col" style="margin-top:6px">
+            <div>
+              <label class="field-label" for="iconX">스티커 좌우 위치</label>
+              <div class="range-row">
+                <input id="iconX" type="range" min="-45" max="45" step="2" value="0">
+                <span class="range-val" id="iconXVal">0</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="iconY">스티커 상하 위치</label>
+              <div class="range-row">
+                <input id="iconY" type="range" min="-45" max="45" step="2" value="0">
+                <span class="range-val" id="iconYVal">0</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn small" id="btnResetIconPos" style="margin-top:6px">↺ 스티커 위치 초기화</button>
         </div>
 
         <div class="card">
@@ -604,6 +640,7 @@
     { id: 'none', emoji: '🚫', label: '없음' },
     { id: 'pikachu', emoji: '⚡', label: '피카츄' },
     { id: 'pichu', emoji: '🐣', label: '피츄' },
+    { id: 'ditto', emoji: '🫧', label: '메타몽' },
     { id: 'eevee', emoji: '🦊', label: '이브이' },
     { id: 'mymelody', emoji: '🎀', label: '마이멜로디' },
     { id: 'kuromi', emoji: '😈', label: '쿠로미' },
@@ -872,6 +909,15 @@
         // 혀 낼름
         strokePath('M50 64 L50 68 M43 68 Q50 74 57 68', 3.6),
         whitePath('M46 70 Q50 79 54 70 Z', 3.2)
+      ],
+      ditto: [
+        // 메타몽 특유의 물컹하고 삐뚤삐뚤 귀여운 몸통 + 짧은 팔
+        whitePath('M31 32 C26 19 42 15 47 28 C53 16 70 17 69 32 C79 34 90 42 86 52 C81 59 75 56 76 62 C82 70 84 82 70 85 C58 88 53 84 44 86 C30 89 16 83 18 70 C20 62 24 60 22 55 C12 52 10 41 20 35 C24 33 28 33 31 32 Z', 5.8),
+        // 아주 작고 동그란 점 눈 두 개
+        dot(38, 46, 3.3),
+        dot(62, 46, 3.3),
+        // 넓고 해맑은 곡선 입
+        strokePath('M33 56 Q50 65 67 56', 4)
       ]
     };
   })();
@@ -927,7 +973,9 @@
       wmm: 40, hmm: 20, preset: '40x20',
       name: '김별이', sub: '해님반',
       font: 'Jua', weight: 400, align: 'center', nameScale: 90,
+      textX: 0, textY: 0,
       frame: 'round', icon: 'cat', iconPos: 'right', iconScale: 100,
+      iconX: 0, iconY: 0,
       threshold: 55, dither: false,
       strokes: [],
       doodleOn: false, doodleTool: 'pen', doodleThick: 'normal',
@@ -951,7 +999,11 @@
     n.weight = Number(n.weight) >= 700 ? 700 : 400;
     n.align = (n.align === 'left' || n.align === 'center' || n.align === 'right') ? n.align : 'center';
     n.nameScale = clamp(Math.round(Number(n.nameScale) || 90), 50, 100);
+    n.textX = clamp(Math.round(Number(n.textX) || 0), -40, 40);
+    n.textY = clamp(Math.round(Number(n.textY) || 0), -40, 40);
     n.iconScale = clamp(Math.round(Number(n.iconScale) || 100), 60, 150);
+    n.iconX = clamp(Math.round(Number(n.iconX) || 0), -45, 45);
+    n.iconY = clamp(Math.round(Number(n.iconY) || 0), -45, 45);
     n.iconPos = (n.iconPos === 'none' || n.iconPos === 'left' || n.iconPos === 'right' || n.iconPos === 'top') ? n.iconPos : 'right';
     n.threshold = clamp(Math.round(Number(n.threshold)), 0, 100);
     if (!isFinite(n.threshold)) n.threshold = 55;
@@ -1433,8 +1485,14 @@
       if (avail.w < 12 || avail.h < 12) { avail = { x: inner.x, y: inner.y, w: inner.w, h: inner.h }; iconBox = null; }
     }
 
-    drawTextBlock(ctx, st, avail);
-    if (iconBox) drawIcon(ctx, st.icon, iconBox.x, iconBox.y, iconBox.size);
+    var txOff = Math.round(((Number(st.textX) || 0) / 100) * W);
+    var tyOff = Math.round(((Number(st.textY) || 0) / 100) * H);
+    drawTextBlock(ctx, st, { x: avail.x + txOff, y: avail.y + tyOff, w: avail.w, h: avail.h });
+    if (iconBox) {
+      var ixOff = Math.round(((Number(st.iconX) || 0) / 100) * W);
+      var iyOff = Math.round(((Number(st.iconY) || 0) / 100) * H);
+      drawIcon(ctx, st.icon, iconBox.x + ixOff, iconBox.y + iyOff, iconBox.size);
+    }
 
     if (st.strokes && st.strokes.length) {
       strokeLayer.width = W; strokeLayer.height = H;
@@ -1702,6 +1760,10 @@
     }
     setSeg('iconPosSeg', state.iconPos);
     setInputValue('iconScale', state.iconScale);
+    if ($('textX')) { $('textX').value = state.textX || 0; $('textXVal').textContent = state.textX || 0; }
+    if ($('textY')) { $('textY').value = state.textY || 0; $('textYVal').textContent = state.textY || 0; }
+    if ($('iconX')) { $('iconX').value = state.iconX || 0; $('iconXVal').textContent = state.iconX || 0; }
+    if ($('iconY')) { $('iconY').value = state.iconY || 0; $('iconYVal').textContent = state.iconY || 0; }
 
     // preview tone controls
     setInputValue('threshold', state.threshold);
@@ -2088,6 +2150,9 @@
     }
     if (client) { try { await client.disconnect(); } catch (e) { /* 무시 */ } client = null; }
     var c = new lib.NiimbotBluetoothClient();
+    // 출력 직후 B21S가 바쁠 때 하트비트 실패로 강제 연결 해제되는 문제 방지
+    if (typeof c.setHeartbeatMaxFails === 'function') c.setHeartbeatMaxFails(0);
+    if (typeof c.setPacketInterval === 'function') c.setPacketInterval(20);
     client = c;
     connectedInfo = null;
     bindClient(c, lib);
@@ -2182,9 +2247,12 @@
 
       setStatus('sending', '인쇄를 준비하는 중…', copies + '장 · 농도 ' + density + ' · 방식 ' + taskName + (previewCanvas.width > printhead ? ' · 인쇄 폭에 맞게 살짝 줄여요' : ''), 3);
 
+      // 하트비트와 인쇄 패킷(특히 printEnd) 충돌로 연결이 끊어지는 것 방지
+      if (typeof c.stopHeartbeat === 'function') { try { c.stopHeartbeat(); } catch (e) { /* 무시 */ } }
+
       task = c.protocol.newPrintTask(taskName, {
         totalPages: copies,
-        statusPollIntervalMs: 150,
+        statusPollIntervalMs: 180,
         statusTimeoutMs: 15000,
         pageColor: lib.PageColorType.SingleColor,
         density: density,
@@ -2203,11 +2271,18 @@
       caught = err;
     } finally {
       if (task) { try { await task.printEnd(); } catch (e) { /* 무시 */ } }
+      // 출력 완료 직후 프린터가 숨 돌릴 시간을 둔 뒤 하트비트 재개
+      setTimeout(function () {
+        if (client === c && isBtConnected() && typeof c.startHeartbeat === 'function') {
+          try { c.startHeartbeat(); } catch (e) { /* 무시 */ }
+        }
+      }, 700);
     }
     printing = false;
     if (client && !isBtConnected()) client = null;
     if (ok) {
-      setStatus('done', '이름표를 다 뽑았어요! 🎉', (state.copies || 1) + '장 인쇄 완료' + (connectedInfo ? ' · ' + connectedInfo.deviceName : ''), 100);
+      var stillConn = isBtConnected();
+      setStatus('done', '이름표를 다 뽑았어요! 🎉', (state.copies || 1) + '장 인쇄 완료' + (connectedInfo ? ' · ' + connectedInfo.deviceName : '') + (stillConn ? ' · 연결 유지 중' : ' · 프린터가 절전으로 끊었어요'), 100);
       celebrate();
       try { if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } catch (e) { /* 무시 */ }
     } else {
@@ -2385,6 +2460,28 @@
       state.iconScale = clamp(Number(e.target.value) || 100, 60, 150);
       $('iconScaleVal').textContent = state.iconScale + '%';
       scheduleRender(); scheduleAutosave();
+    });
+    function bindOffset(id, key, minV, maxV) {
+      var el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function (e) {
+        var v = clamp(Math.round(Number(e.target.value) || 0), minV, maxV);
+        state[key] = v;
+        $(id + 'Val').textContent = v;
+        scheduleRender(); scheduleAutosave();
+      });
+    }
+    bindOffset('textX', 'textX', -40, 40);
+    bindOffset('textY', 'textY', -40, 40);
+    bindOffset('iconX', 'iconX', -45, 45);
+    bindOffset('iconY', 'iconY', -45, 45);
+    if ($('btnResetTextPos')) $('btnResetTextPos').addEventListener('click', function () {
+      state.textX = 0; state.textY = 0;
+      syncUI(); scheduleRender(); scheduleAutosave();
+    });
+    if ($('btnResetIconPos')) $('btnResetIconPos').addEventListener('click', function () {
+      state.iconX = 0; state.iconY = 0;
+      syncUI(); scheduleRender(); scheduleAutosave();
     });
 
     bindSeg('weightSeg', 'weight', function (v) { return Number(v) >= 700 ? 700 : 400; });
