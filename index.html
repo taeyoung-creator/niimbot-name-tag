@@ -9,9 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='22' width='84' height='56' rx='14' fill='%23FF8FAB'/%3E%3Ccircle cx='30' cy='50' r='7' fill='%23fff'/%3E%3Crect x='44' y='42' width='36' height='7' rx='3.5' fill='%23fff'/%3E%3Crect x='44' y='55' width='24' height='7' rx='3.5' fill='%23FFF3B0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
+  @font-face{
+    font-family:"GmarketSans";
+    src:url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff") format("woff");
+    font-weight:700; font-style:normal; font-display:swap;
+  }
   :root{
     --cream:#FFF7EA; --cream-2:#FFF0DA; --card:#FFFFFF; --paper:#FFFFFF;
     --ink:#4A3A2C; --ink-soft:#8B7562; --line:#F0DFC6; --line-strong:#E7D2B4;
@@ -563,12 +568,15 @@
   ];
 
   var FONTS = [
-    { id: 'Pretendard', label: '프리텐다드', css: '"Pretendard", "Gowun Dodum", sans-serif', hasBold: true },
+    { id: 'Pretendard', label: '프리텐다드', css: '"Pretendard", "Noto Sans KR", sans-serif', hasBold: true },
+    { id: 'Noto Sans KR', label: '노토산스 굵게', css: '"Noto Sans KR", "Pretendard", sans-serif', hasBold: true },
+    { id: 'GmarketSans', label: '지마켓산스', css: '"GmarketSans", "Noto Sans KR", sans-serif', hasBold: true },
+    { id: 'Do Hyeon', label: '도현체', css: '"Do Hyeon", "Noto Sans KR", sans-serif', hasBold: false },
     { id: 'Jua', label: '주아', css: '"Jua", "Gowun Dodum", sans-serif', hasBold: true },
+    { id: 'Black Han Sans', label: '블랙한산스', css: '"Black Han Sans", "Gowun Dodum", sans-serif', hasBold: true },
     { id: 'Gaegu', label: '개구', css: '"Gaegu", "Gowun Dodum", sans-serif', hasBold: true },
     { id: 'Nanum Pen Script', label: '나눔펜', css: '"Nanum Pen Script", "Gowun Dodum", cursive', hasBold: false },
     { id: 'Hi Melody', label: '하이멜로디', css: '"Hi Melody", "Gowun Dodum", cursive', hasBold: false },
-    { id: 'Black Han Sans', label: '블랙한산스', css: '"Black Han Sans", "Gowun Dodum", sans-serif', hasBold: true },
     { id: 'Gowun Dodum', label: '고운돋움', css: '"Gowun Dodum", sans-serif', hasBold: false },
     { id: 'system', label: '기본 고딕', css: 'system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif', hasBold: true, system: true }
   ];
@@ -580,11 +588,15 @@
     { id: 'round', emoji: '⭕', label: '둥근선' },
     { id: 'dashed', emoji: '➰', label: '점선' },
     { id: 'double', emoji: '🟰', label: '더블라인' },
+    { id: 'zigzag', emoji: '⚡', label: '지그재그' },
+    { id: 'check', emoji: '🏁', label: '체크' },
+    { id: 'flower', emoji: '🌼', label: '꽃무늬' },
     { id: 'ribbon', emoji: '🎀', label: '리본' },
     { id: 'star', emoji: '⭐', label: '별' },
     { id: 'heart', emoji: '💗', label: '하트' },
     { id: 'cloud', emoji: '☁️', label: '구름' },
     { id: 'catears', emoji: '🐱', label: '고양이귀' },
+    { id: 'bunnyears', emoji: '🐰', label: '토끼귀' },
     { id: 'crown', emoji: '👑', label: '왕관' }
   ];
 
@@ -592,6 +604,11 @@
     { id: 'none', emoji: '🚫', label: '없음' },
     { id: 'pikachu', emoji: '⚡', label: '피카츄' },
     { id: 'pichu', emoji: '🐣', label: '피츄' },
+    { id: 'eevee', emoji: '🦊', label: '이브이' },
+    { id: 'mymelody', emoji: '🎀', label: '마이멜로디' },
+    { id: 'kuromi', emoji: '😈', label: '쿠로미' },
+    { id: 'cinnamoroll', emoji: '🐶', label: '시나모롤' },
+    { id: 'dog', emoji: '🐕', label: '강아지' },
     { id: 'cat', emoji: '🐱', label: '고양이' },
     { id: 'rabbit', emoji: '🐰', label: '토끼' },
     { id: 'bear', emoji: '🐻', label: '곰돌이' },
@@ -771,6 +788,90 @@
         // 작은 코 & 방긋 입
         dot(50, 60, 1.8),
         strokePath('M43 66 Q50 73 57 66', 4)
+      ],
+      eevee: [
+        // 큰 여우 귀
+        whitePath('M32 42 L14 14 Q28 16 44 36 Z', 5.2),
+        fillPath('M29 36 L20 21 Q29 22 38 34 Z'),
+        whitePath('M68 42 L86 14 Q72 16 56 36 Z', 5.2),
+        fillPath('M71 36 L80 21 Q71 22 62 34 Z'),
+        // 보송보송 목 털(칼라)
+        whitePath('M22 72 Q28 60 40 66 Q50 56 60 66 Q72 60 78 72 Q70 88 50 90 Q30 88 22 72 Z', 5),
+        // 동그란 얼굴 + 이마 털
+        whitePath('M50 32 C31 32 21 45 23 61 C25 74 37 80 50 80 C63 80 75 74 77 61 C79 45 69 32 50 32 Z', 5.6),
+        whitePath('M42 35 L46 25 L50 32 L54 24 L59 35', 4.2),
+        // 큰 눈 + 하이라이트
+        dot(39, 55, 5.2), dot(61, 55, 5.2),
+        { t: 'c', cx: 37.2, cy: 53, r: 2, fill: PAPER, stroke: null },
+        { t: 'c', cx: 59.2, cy: 53, r: 2, fill: PAPER, stroke: null },
+        // 코 & 입
+        ellipse(50, 61, 2.5, 1.8, { fill: INK, stroke: null }),
+        strokePath('M44 66 Q50 71 56 66', 4)
+      ],
+      mymelody: [
+        // 축 처진 왼쪽 귀 + 똑바로 선 오른쪽 귀(두건)
+        whitePath('M35 34 Q24 14 28 8 Q38 8 44 30 Z', 5.4),
+        whitePath('M64 34 Q73 14 78 16 Q82 28 70 40 Z', 5.4),
+        // 두건 전체
+        whitePath('M50 28 C25 28 14 48 16 69 C18 85 33 88 50 88 C67 88 82 85 84 69 C86 48 75 28 50 28 Z', 5.8),
+        // 안쪽 하얀 얼굴
+        whitePath('M50 43 C34 43 26 53 27 65 C28 76 38 81 50 81 C62 81 72 76 73 65 C74 53 66 43 50 43 Z', 4.6),
+        // 옆 리본
+        whitePath('M25 38 Q13 30 14 42 Q18 47 28 43 Z', 4.2),
+        whitePath('M31 35 Q39 24 44 36 Q38 43 31 40 Z', 4.2),
+        circle(29, 39, 4.4, { fill: INK, stroke: PAPER, lw: 1.5 }),
+        // 멀찍이 떨어져 귀여운 눈 + 코 + 입
+        dot(39, 60, 4.2), dot(61, 60, 4.2),
+        ellipse(50, 65, 3.6, 2.5, { fill: PAPER, lw: 2.8 }),
+        strokePath('M45 71 Q50 75 55 71', 3.6)
+      ],
+      kuromi: [
+        // 삐죽 어릿광대 귀(검정)
+        fillPath('M34 38 L14 14 L38 22 L44 34 Z'),
+        fillPath('M66 38 L86 14 L62 22 L56 34 Z'),
+        circle(14, 14, 5.2, { fill: INK, stroke: null }),
+        circle(86, 14, 5.2, { fill: INK, stroke: null }),
+        // 검정 두건(상단 둥글게)
+        fillPath('M50 24 C24 24 16 44 17 64 C18 82 32 88 50 88 C68 88 82 82 83 64 C84 44 76 24 50 24 Z'),
+        // 이마 작은 해골 마크
+        circle(50, 36, 6.2, { fill: PAPER, stroke: null }),
+        dot(47.8, 36, 1.5), dot(52.2, 36, 1.5),
+        // 안쪽 하얀 얼굴
+        whitePath('M50 47 C33 47 24 56 25 67 C26 77 37 82 50 82 C63 82 74 77 75 67 C76 56 67 47 50 47 Z', 3.5),
+        // 장난꾸러기 눈 + 코 + 미소
+        dot(38, 62, 4.5), dot(62, 62, 4.5),
+        ellipse(50, 67, 2.8, 2, { fill: INK, stroke: null }),
+        strokePath('M44 72 Q50 76 56 72', 3.6)
+      ],
+      cinnamoroll: [
+        // 양옆으로 길게 날리는 큰 귀
+        whitePath('M26 52 C10 48 4 58 8 68 C12 76 24 72 32 62 Z', 5.2),
+        whitePath('M74 52 C90 48 96 58 92 68 C88 76 76 72 68 62 Z', 5.2),
+        // 동그란 폭신 얼굴
+        ellipse(50, 56, 26, 22, { fill: PAPER, lw: 5.6 }),
+        // 멀찍한 작은 눈 + 볼터치 선
+        dot(38, 56, 4), dot(62, 56, 4),
+        ellipse(31, 63, 4.6, 2.6, { fill: INK, stroke: null }),
+        ellipse(69, 63, 4.6, 2.6, { fill: INK, stroke: null }),
+        // w 모양 입
+        strokePath('M44 62 Q47 67 50 62 Q53 67 56 62', 3.6),
+        // 시나몬롤 말린 꼬리(아래 작게)
+        strokePath('M72 78 Q82 86 76 90 Q69 92 69 86', 4)
+      ],
+      dog: [
+        // 접힌 강아지 귀
+        whitePath('M28 42 Q12 48 16 68 Q22 72 28 58 Z', 5.2),
+        whitePath('M72 42 Q88 48 84 68 Q78 72 72 58 Z', 5.2),
+        // 둥근 얼굴
+        ellipse(50, 55, 29, 26, { fill: PAPER, lw: 5.6 }),
+        // 눈
+        dot(38, 51, 4.4), dot(62, 51, 4.4),
+        // 주둥이 & 코
+        ellipse(50, 64, 12, 9, { fill: PAPER, lw: 3.8 }),
+        ellipse(50, 60, 4.8, 3.6, { fill: INK, stroke: null }),
+        // 혀 낼름
+        strokePath('M50 64 L50 68 M43 68 Q50 74 57 68', 3.6),
+        whitePath('M46 70 Q50 79 54 70 Z', 3.2)
       ]
     };
   })();
@@ -940,7 +1041,7 @@
   function drawFrame(ctx, id, W, H, k) {
     if (!id || id === 'none') return;
     var lw = Math.max(2.6, 5.2 * k);
-    var ornament = (id === 'ribbon' || id === 'star' || id === 'heart' || id === 'catears' || id === 'crown');
+    var ornament = (id === 'ribbon' || id === 'star' || id === 'heart' || id === 'catears' || id === 'bunnyears' || id === 'flower' || id === 'crown');
     var ins = ornament ? Math.max(7, 12.5 * k) : Math.max(5, 8 * k);
     var x = ins, y = ins, w = W - ins * 2, h = H - ins * 2;
     var r = Math.max(9, Math.min(22 * k, Math.min(w, h) * 0.28));
@@ -967,6 +1068,81 @@
       var g = lw * 1.5;
       ctx.lineWidth = lw * 0.55;
       rrPath(ctx, x + g, y + g, w - g * 2, h - g * 2, Math.max(4, r - g)); ctx.stroke();
+
+    } else if (id === 'zigzag') {
+      step = Math.max(10, 16 * k);
+      var zx = Math.max(4, Math.round(w / step)), zy = Math.max(2, Math.round(h / step));
+      var amp = Math.max(3, 5.5 * k);
+      ctx.lineWidth = lw * 0.85;
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      for (i = 0; i < zx; i++) {
+        ctx.lineTo(x + (i + 0.5) * w / zx, y - amp);
+        ctx.lineTo(x + (i + 1) * w / zx, y + amp * 0.4);
+      }
+      for (i = 0; i < zy; i++) {
+        ctx.lineTo(x + w + amp, y + (i + 0.5) * h / zy);
+        ctx.lineTo(x + w - amp * 0.4, y + (i + 1) * h / zy);
+      }
+      for (i = 0; i < zx; i++) {
+        ctx.lineTo(x + w - (i + 0.5) * w / zx, y + h + amp);
+        ctx.lineTo(x + w - (i + 1) * w / zx, y + h - amp * 0.4);
+      }
+      for (i = 0; i < zy; i++) {
+        ctx.lineTo(x - amp, y + h - (i + 0.5) * h / zy);
+        ctx.lineTo(x + amp * 0.4, y + h - (i + 1) * h / zy);
+      }
+      ctx.closePath(); ctx.stroke();
+
+    } else if (id === 'check') {
+      var cb = Math.max(6, 10 * k);
+      ctx.lineWidth = lw * 0.7;
+      rrPath(ctx, x, y, w, h, Math.min(r, cb)); ctx.stroke();
+      ctx.fillStyle = INK;
+      var nx = Math.floor(w / cb), ny = Math.floor(h / cb);
+      for (i = 0; i < nx; i++) {
+        if (i % 2 === 0) ctx.fillRect(x + i * cb, y - cb * 0.45, cb, cb * 0.45);
+        else ctx.fillRect(x + i * cb, y + h, cb, cb * 0.45);
+      }
+      for (i = 0; i < ny; i++) {
+        if (i % 2 === 0) ctx.fillRect(x - cb * 0.45, y + i * cb, cb * 0.45, cb);
+        else ctx.fillRect(x + w, y + i * cb, cb * 0.45, cb);
+      }
+
+    } else if (id === 'flower') {
+      ctx.lineWidth = lw * 0.65; rrPath(ctx, x, y, w, h, r); ctx.stroke();
+      var fpts = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]];
+      var fr = Math.max(4.5, 8.2 * k);
+      for (i = 0; i < fpts.length; i++) {
+        var fx = fpts[i][0], fy = fpts[i][1];
+        for (var j = 0; j < 5; j++) {
+          var fa = -Math.PI / 2 + (j * 2 * Math.PI) / 5;
+          ctx.beginPath();
+          ctx.arc(fx + Math.cos(fa) * fr * 0.85, fy + Math.sin(fa) * fr * 0.85, fr * 0.62, 0, Math.PI * 2);
+          ctx.lineWidth = lw * 1.4; ctx.strokeStyle = PAPER; ctx.stroke();
+          ctx.fillStyle = PAPER; ctx.fill();
+          ctx.lineWidth = lw * 0.55; ctx.strokeStyle = INK; ctx.stroke();
+        }
+        ctx.beginPath();
+        ctx.arc(fx, fy, fr * 0.42, 0, Math.PI * 2);
+        ctx.fillStyle = INK; ctx.fill();
+      }
+
+    } else if (id === 'bunnyears') {
+      ctx.lineWidth = lw * 0.8; rrPath(ctx, x, y, w, h, r); ctx.stroke();
+      var bXs = [x + w * 0.34, x + w * 0.66];
+      var bRx = Math.max(5.5, 9.5 * k), bRy = Math.max(10, 17 * k);
+      for (i = 0; i < 2; i++) {
+        var bx = bXs[i], by = Math.max(bRy + 2, y + 2);
+        ctx.beginPath();
+        ctx.ellipse(bx, by - bRy * 0.35, bRx, bRy, i === 0 ? -0.14 : 0.14, 0, Math.PI * 2);
+        ctx.lineWidth = lw * 2.1; ctx.strokeStyle = PAPER; ctx.stroke();
+        ctx.fillStyle = PAPER; ctx.fill();
+        ctx.lineWidth = lw * 0.8; ctx.strokeStyle = INK; ctx.stroke();
+        ctx.beginPath();
+        ctx.ellipse(bx, by - bRy * 0.32, bRx * 0.42, bRy * 0.58, i === 0 ? -0.14 : 0.14, 0, Math.PI * 2);
+        ctx.lineWidth = lw * 0.45; ctx.stroke();
+      }
 
     } else if (id === 'ribbon') {
       ctx.lineWidth = lw * 0.75; rrPath(ctx, x, y, w, h, r); ctx.setLineDash([lw * 2, lw * 1.5]); ctx.stroke(); ctx.setLineDash([]);
