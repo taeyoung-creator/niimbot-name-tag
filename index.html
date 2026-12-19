@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Hi+Melody&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root{
     --cream:#FFF7EA; --cream-2:#FFF0DA; --card:#FFFFFF; --paper:#FFFFFF;
@@ -562,6 +563,7 @@
   ];
 
   var FONTS = [
+    { id: 'Pretendard', label: '프리텐다드', css: '"Pretendard", "Gowun Dodum", sans-serif', hasBold: true },
     { id: 'Jua', label: '주아', css: '"Jua", "Gowun Dodum", sans-serif', hasBold: true },
     { id: 'Gaegu', label: '개구', css: '"Gaegu", "Gowun Dodum", sans-serif', hasBold: true },
     { id: 'Nanum Pen Script', label: '나눔펜', css: '"Nanum Pen Script", "Gowun Dodum", cursive', hasBold: false },
@@ -588,6 +590,8 @@
 
   var ICONS = [
     { id: 'none', emoji: '🚫', label: '없음' },
+    { id: 'pikachu', emoji: '⚡', label: '피카츄' },
+    { id: 'pichu', emoji: '🐣', label: '피츄' },
     { id: 'cat', emoji: '🐱', label: '고양이' },
     { id: 'rabbit', emoji: '🐰', label: '토끼' },
     { id: 'bear', emoji: '🐻', label: '곰돌이' },
@@ -722,6 +726,51 @@
         circle(50, 31, 15, { fill: PAPER, lw: 5.5 }),
         strokePath('M50 17 Q54 8 61 8', 4.5),
         dot(48, 16, 4.5)
+      ],
+      pikachu: [
+        // 번개 꼬리 (오른쪽 살짝)
+        whitePath('M72 64 L82 54 L78 46 L94 34 L88 50 L92 56 L77 72 Z', 4.8),
+        // 왼쪽 긴 귀 + 검은 끝
+        whitePath('M34 40 Q21 20 15 10 Q28 16 42 36 Z', 5.2),
+        fillPath('M15 10 Q22 14 27 21 Q22 25 20 26 Q17 18 15 10 Z'),
+        // 오른쪽 긴 귀 + 검은 끝
+        whitePath('M60 36 Q74 16 83 12 Q78 26 67 42 Z', 5.2),
+        fillPath('M83 12 Q79 20 75 27 Q70 23 68 22 Q75 15 83 12 Z'),
+        // 통통한 얼굴
+        whitePath('M50 32 C30 32 18 46 20 65 C22 80 35 88 50 88 C65 88 78 80 80 65 C82 46 70 32 50 32 Z', 5.8),
+        // 동그란 볼(볼터치)
+        circle(30, 68, 7.2, { fill: INK, stroke: null }),
+        circle(70, 68, 7.2, { fill: INK, stroke: null }),
+        // 큰 눈 + 반짝이
+        dot(38, 56, 5.2), dot(62, 56, 5.2),
+        { t: 'c', cx: 36.2, cy: 54, r: 1.9, fill: PAPER, stroke: null },
+        { t: 'c', cx: 60.2, cy: 54, r: 1.9, fill: PAPER, stroke: null },
+        // 작은 코 & w 모양 입
+        ellipse(50, 61, 2.6, 1.8, { fill: INK, stroke: null }),
+        strokePath('M41 66 Q45.5 72 50 66 Q54.5 72 59 66', 4)
+      ],
+      pichu: [
+        // 큰 마름모꼴 귀(검은 바깥 테두리 느낌)
+        whitePath('M34 40 L10 22 L15 8 L39 20 L43 38 Z', 5.2),
+        fillPath('M10 22 L15 8 L31 16 L24 22 L15 16 Z'),
+        fillPath('M10 22 L18 28 L23 23 L14 19 Z'),
+        whitePath('M66 40 L90 22 L85 8 L61 20 L57 38 Z', 5.2),
+        fillPath('M90 22 L85 8 L69 16 L76 22 L85 16 Z'),
+        fillPath('M90 22 L82 28 L77 23 L86 19 Z'),
+        // 동그란 아기 얼굴
+        whitePath('M50 32 C31 32 20 46 21 63 C22 76 34 83 50 83 C66 83 78 76 79 63 C80 46 69 32 50 32 Z', 5.6),
+        // 목 깃털(지그재그)
+        fillPath('M34 80 L42 90 L50 82 L58 90 L66 80 Q50 86 34 80 Z'),
+        // 통통한 볼(볼터치)
+        circle(31, 66, 6.8, { fill: INK, stroke: null }),
+        circle(69, 66, 6.8, { fill: INK, stroke: null }),
+        // 초롱초롱 큰 눈 + 반짝이
+        dot(39, 55, 5.6), dot(61, 55, 5.6),
+        { t: 'c', cx: 37, cy: 52.8, r: 2.2, fill: PAPER, stroke: null },
+        { t: 'c', cx: 59, cy: 52.8, r: 2.2, fill: PAPER, stroke: null },
+        // 작은 코 & 방긋 입
+        dot(50, 60, 1.8),
+        strokePath('M43 66 Q50 73 57 66', 4)
       ]
     };
   })();
