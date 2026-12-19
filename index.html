@@ -1796,8 +1796,13 @@
       var pi = c.getPrinterInfo() || {};
       var meta = c.getModelMetadata();
       var task = c.getPrintTaskType();
+      var rawName = (ev && ev.info && ev.info.deviceName) || '님봇 프린터';
+      var isB21S = /^B21S/i.test(rawName) || (meta && /^B21S/i.test(meta.model || ''));
+      if (isB21S && (!task || task === 'D110' || task === 'B21_V1')) {
+        task = 'B1';
+      }
       connectedInfo = {
-        deviceName: (ev && ev.info && ev.info.deviceName) || '님봇 프린터',
+        deviceName: rawName,
         battery: (typeof pi.batteryPercents === 'number') ? pi.batteryPercents : null,
         model: meta ? meta.model : null,
         task: task || null,
@@ -1807,7 +1812,7 @@
         var sel = $('taskSelect');
         var has = false;
         for (var i = 0; i < sel.options.length; i++) if (sel.options[i].value === task) has = true;
-        if (has && sel.value === 'auto') sel.value = task;
+        if (has) sel.value = task;
       }
       setStatus('connected', '연결됐어요! ' + connectedInfo.deviceName, connectedSubtext() || '이제 이름표를 인쇄할 수 있어요.');
     });
@@ -1849,7 +1854,7 @@
     if (btPhase === 'connecting' || printing) return;
     var sup = bluetoothSupport();
     if (!sup.ok) { showToast(sup.msg, 3600); return; }
-    setStatus('connecting', '프린터를 찾고 있어요…', '크롬에 뜬 목록에서 NIIMBOT B21을 골라 주세요.');
+    setStatus('connecting', '프린터를 찾고 있어요…', '크롬에 뜬 목록에서 B21 / B21S를 골라 주세요.');
     var lib;
     try { lib = await loadNiimLib(); }
     catch (e) {
@@ -1923,12 +1928,19 @@
     var task = null;
     var ok = false;
     var caught = null;
+    var step = 'prepare';
+    var usedTaskName = '';
     try {
       var sel = $('taskSelect').value;
-      var taskName = (sel && sel !== 'auto') ? sel : (c.getPrintTaskType() || (connectedInfo && connectedInfo.task) || 'B21_V1');
+      var autoTask = c.getPrintTaskType() || (connectedInfo && connectedInfo.task) || 'B21_V1';
+      if (connectedInfo && /^B21S/i.test(connectedInfo.deviceName || '') && (!sel || sel === 'auto')) {
+        autoTask = 'B1';
+      }
+      var taskName = (sel && sel !== 'auto') ? sel : autoTask;
       var hasTask = false;
       for (var i = 0; i < lib.printTaskNames.length; i++) if (lib.printTaskNames[i] === taskName) hasTask = true;
-      if (!hasTask) taskName = 'B21_V1';
+      if (!hasTask) taskName = 'B1';
+      usedTaskName = taskName;
 
       var meta = c.getModelMetadata();
       var direction = (meta && meta.printDirection) || 'top';
@@ -1943,19 +1955,23 @@
       var density = clamp(Number(state.density) || 3, 1, 5);
       var labelType = (lib.LabelType && lib.LabelType[state.labelType] != null) ? lib.LabelType[state.labelType] : 1;
 
-      setStatus('sending', '인쇄를 준비하는 중…', copies + '장 · 농도 ' + density + (previewCanvas.width > printhead ? ' · 인쇄 폭에 맞게 살짝 줄여요' : ''), 3);
+      setStatus('sending', '인쇄를 준비하는 중…', copies + '장 · 농도 ' + density + ' · 방식 ' + taskName + (previewCanvas.width > printhead ? ' · 인쇄 폭에 맞게 살짝 줄여요' : ''), 3);
 
       task = c.protocol.newPrintTask(taskName, {
         totalPages: copies,
         statusPollIntervalMs: 150,
-        statusTimeoutMs: 8000,
+        statusTimeoutMs: 15000,
         pageColor: lib.PageColorType.SingleColor,
         density: density,
         labelType: labelType
       });
+      step = 'printInit';
       await task.printInit();
+      step = 'printPage';
       await task.printPage(encoded, copies);
+      step = 'waitForPageFinished';
       await task.waitForPageFinished();
+      step = 'waitForFinished';
       await task.waitForFinished();
       ok = true;
     } catch (err) {
@@ -1970,7 +1986,8 @@
       celebrate();
       try { if (navigator.vibrate) navigator.vibrate([30, 40, 30]); } catch (e) { /* 무시 */ }
     } else {
-      setStatus('error', '인쇄하지 못했어요', friendlyError(caught));
+      var diag = ' [' + usedTaskName + ' / ' + step + ': ' + String((caught && caught.message) || caught || 'unknown') + ']';
+      setStatus('error', '인쇄하지 못했어요', friendlyError(caught) + diag);
     }
     refreshBtButtons();
   }
